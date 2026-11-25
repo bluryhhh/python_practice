@@ -1,6 +1,11 @@
 {
     "razi": {
         "username": "razi",
-        "password": ""
+        "password": "123"
+    },
+    "ali": {
+        "username": "ali",
+        "password": "123",
+        "email": "ali@gmail.com"
     }
 }
