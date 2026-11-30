@@ -1,87 +1,131 @@
+
 import json
+
 file_path = "/Users/pl/work/python/practice/pythonauthsysten/users.json"
 
-try: 
- with open(file_path, "r") as file:
-  users = json.load(file)
-except FileNotFoundError: 
-   print("file not found, creating a new database")
-   users = {}
+try:
+    with open(file_path, "r") as file:
+        tempsave = json.load(file)
+        users = json.load(file) if False else tempsave.copy()
+
+except FileNotFoundError:
+    print("file doesnt exist")
+    tempsave = {}
+    users = {}
+
 except json.JSONDecodeError:
- print("database is corrupted")
- users = {}
-   
+    print("file is corrupted, creating the new file")
+    tempsave = {}
+    users = {}
+
+
 def signup():
-    while True: 
-     username = input("enter ur username: ").strip()
-     if not username:
-      print("username cant be empty")
-     elif username in users:
-        print("username alreay taken try a differennt one")
-     else:  
-       break
 
     while True:
-     password = input("enter ur pass: ").strip()
-     if not password:
-        print("passwords cant be empty")
-     else:
-        break
-     
+        print("signup page")
+        print("enter ur username:")
+        username = input(" ").strip()
+
+        if not username and username in users:
+            print("username already taken or emtpy")
+        else:
+            break
+
+    while True:
+        print("enter ur password")
+        password = input("").strip()
+
+        if not password:
+            print("password cant be empty")
+        else:
+            break
+
     users[username] = {"username": username, "password": password}
 
     with open(file_path, "w") as file:
-     json.dump(users, file, indent=4)
-     print("user successfuly created")
+        json.dump(users, file, indent=4)
+        print("user created!")
 
 
 def login():
+    print("Login page.")
+    print("enter ur username")
+
     while True:
-        currentuser = input("enter ur user: ").strip()
-        if not currentuser:
+        username = input("").strip()
+
+        if not username:
             print("username cant be empty")
-        elif currentuser in users:
-            currentpass = input("enter ur password: ").strip()
-            if not currentpass:
-               print("password cant be empty")
-            elif currentpass == users[currentuser]["password"]:
-                changepass = input("would you like to change your password, enter yes or no: ")
+        elif username in users:
+            print("welcome back", username)
+            print("enter ur password")
 
-                if changepass == "yes":
-                    while True:
-                        oldpass = input("enter ur old password: ").strip()
-                        if oldpass == users[currentuser]["password"]:
-                            break
-                        print("password is incorrect or empty")
+            while True:
+                password = input("").strip()
 
-                    while True:
-                        newpass = input("enter ur new password: ").strip()
-                        if not newpass:
-                            print("password is empty")
-                        else:
-                            break
+                if not password:
+                    print("password is empty")
+                elif password == users[username]["password"]:
+                    print("successfully logged in")
+                    break
+                else:
+                    print("password is incorrect")
 
-                    users[currentuser]["password"] = newpass
-                    
+            break
 
-                print("successfuly logged in, would u like to enter an email aswell? (optional): ")
-                decision = input("write yes or no: ")
-                if decision == "yes":
-                    email = input("enter ur email: ")
-                    users[currentuser]["email"] = email
-                    print("email successfuly added")
-                elif decision == "no":
-                    print("no problem, enjoy")
+        else:
+            print("username does not exist")
+
+    print("would u like to change ur password? answer with yes or no")
+    decision = input().strip().lower()
+
+    while True:
+        if decision == "yes":
+            oldpass = input("enter ur old password: ").strip()
+
+            if oldpass == users[username]["password"]:
+                newpass = input("enter ur new password: ").strip()
+
+                if not newpass:
+                    print("password cant be empty")
+                    continue
+
+                users[username]["password"] = newpass
 
                 with open(file_path, "w") as file:
                     json.dump(users, file, indent=4)
-                break
-            else:
-                print("password is incorrect")
-        else:
-            print("user does not exist")
 
-    
+                print("successfully password changed")
+                break
+
+            else:
+                print("wrong password")
+
+        elif decision == "no":
+            print("no problemo")
+            break
+
+        else:
+            print("invalid choice")
+            decision = input("enter yes or no: ").strip().lower()
+
+    print("would u like to undo all the changes?")
+
+    choice = input().strip().lower()
+
+    if choice == "yes":
+        users.clear()
+        users.update(tempsave)
+
+        with open(file_path, "w") as file:
+            json.dump(users, file, indent=4)
+
+        print("changes undone")
+
+    else:
+        print("no problemo")
+
+
 while True:
     print("1 for login")
     print("2 for signup")

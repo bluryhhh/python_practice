@@ -3,12 +3,15 @@ import json
 
 file_path = "/Users/pl/work/python/practice/pythonauthsysten/users.json"
 
-with open(file_path, "r") as file:
+try:
+ with open(file_path, "r") as file:
     tempsave = json.load(file)
+except FileNotFoundError:
+  print("file doesnt exist")
+
 try:
  with open(file_path, "r") as file:
     users = json.load(file)
-    tempsave = json.load(file)
 except FileNotFoundError: 
   print("file doesnt exist")
 except json.JSONDecodeError: 
@@ -55,9 +58,10 @@ def login():
       password = input("").strip()
       if not password:
        print("password is empty")
-      elif password == users[username]["password"]:
-        print("successfully logged in")
-      else: break
+      elif password != users[username]["password"]:
+        print("wrong password")
+      else:
+        break
 
       print("would u like to change ur password?. answer with yes or no")
       decision = input()
