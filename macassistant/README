@@ -1,0 +1,5 @@
+right now it only works on mac because i have mac to test it, in future will add windows support aswell as they require different tools and imports.
+
+type python3 main.py to run the program 
+
+im thinking of connecting a chatgpt or gemini api key to make the system actually intelligent instead of depending on the ifs and elif statements
