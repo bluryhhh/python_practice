@@ -9,3 +9,7 @@ right now the program is text only, i will add speech to text function tmrw as t
 it is fully working, u can type open (app name) and it will open, 
 
 theres also a help command to get help with the commands
+
+the windowsvresion.py was js for practice, the main.py can work both on windows and mac. 
+
+the program automatically creates a jsonfile and remembers ur name even if u restart or quit the program. 
