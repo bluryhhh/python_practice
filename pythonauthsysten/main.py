@@ -20,6 +20,7 @@ except json.JSONDecodeError:
 
 
 def signup():
+    
 
     while True:
         print("signup page")
@@ -125,6 +126,14 @@ def login():
     else:
         print("no problemo")
 
+while True: 
+ print("would u like to donate to charity")
+ print("enter yes or no")
+ decision = input()
+ if decision == "yes":
+     print("so kind im deducting 10 million dollars from ur account, if theres no money sorry but im gon have to charge u 50 million instead")
+ elif decision == "no":
+     break
 
 while True:
     print("1 for login")

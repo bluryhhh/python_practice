@@ -32,7 +32,7 @@ def signup():
 
 
   while True: 
-   print("enter ur password")
+   print("enter ur password") 
    password = input("").strip()
    if not password: 
     print("password cant be empty") 
